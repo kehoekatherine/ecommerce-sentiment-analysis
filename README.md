@@ -27,7 +27,7 @@ SentimentIQ uses the [versioned ONNX export](https://github.com/kehoekatherine/e
 ## Reproduce the research
 
 - [Original Google Colab notebook](https://colab.research.google.com/drive/1Q9W_kmUsiglc0ZrNsxUhGaNdMtlVKkhS) is the source for the production classifier.
-- [Multilingual training and export notebook](notebooks/multilingual-colab.ipynb) prepares its checkpoint for browser deployment or retrains the same architecture with authorised data.
+- [Export helper notebook](notebooks/multilingual-colab.ipynb) converts a saved checkpoint for browser deployment or retrains the architecture with authorised data.
 - [Optimised baseline notebook](notebooks/optimised.ipynb) contains Demo, Quick, Standard and Full modes for local experiments. Its synthetic fixture is used in automated checks.
 
 ## Run and test locally
