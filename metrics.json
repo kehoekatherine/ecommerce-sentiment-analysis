@@ -1,0 +1,69 @@
+{
+  "model": "sentimentiq-xlmr-v1",
+  "source": "Original Colab split reconstructed with seed 42",
+  "test": {
+    "rows": 1437,
+    "accuracy": 0.9109255393180237,
+    "macro_f1": 0.910731480043485,
+    "negative_recall": 0.9118942731277533,
+    "log_loss": 0.284188012876861,
+    "coverage_at_0_70": 0.9756437021572721,
+    "accepted_accuracy": 0.9222539229671898
+  },
+  "by_language": {
+    "en": {
+      "rows": 225,
+      "accuracy": 0.9155555555555556,
+      "macro_f1": 0.9154486659678409,
+      "negative_recall": 0.908256880733945,
+      "log_loss": 0.23222201538809228,
+      "coverage_at_0_70": 0.9688888888888889,
+      "accepted_accuracy": 0.9357798165137615
+    },
+    "de": {
+      "rows": 214,
+      "accuracy": 0.9252336448598131,
+      "macro_f1": 0.9247009148486981,
+      "negative_recall": 0.9090909090909091,
+      "log_loss": 0.23502781725429206,
+      "coverage_at_0_70": 0.9766355140186916,
+      "accepted_accuracy": 0.9330143540669856
+    },
+    "es": {
+      "rows": 262,
+      "accuracy": 0.9427480916030534,
+      "macro_f1": 0.9423034573882405,
+      "negative_recall": 0.9491525423728814,
+      "log_loss": 0.18074453028757217,
+      "coverage_at_0_70": 0.9770992366412213,
+      "accepted_accuracy": 0.95703125
+    },
+    "fr": {
+      "rows": 261,
+      "accuracy": 0.9118773946360154,
+      "macro_f1": 0.9116907189196346,
+      "negative_recall": 0.8992805755395683,
+      "log_loss": 0.300816431769806,
+      "coverage_at_0_70": 0.9770114942528736,
+      "accepted_accuracy": 0.9176470588235294
+    },
+    "ja": {
+      "rows": 237,
+      "accuracy": 0.9240506329113924,
+      "macro_f1": 0.9240492807292409,
+      "negative_recall": 0.9646017699115044,
+      "log_loss": 0.22545543836634058,
+      "coverage_at_0_70": 0.9746835443037974,
+      "accepted_accuracy": 0.9393939393939394
+    },
+    "zh": {
+      "rows": 238,
+      "accuracy": 0.8445378151260504,
+      "macro_f1": 0.8421948640754081,
+      "negative_recall": 0.8349514563106796,
+      "log_loss": 0.5316435866774117,
+      "coverage_at_0_70": 0.9789915966386554,
+      "accepted_accuracy": 0.8497854077253219
+    }
+  }
+}
