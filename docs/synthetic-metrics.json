@@ -1,0 +1,14 @@
+{
+  "mode": "standard",
+  "data_sha256": "430d6eac714a3bd720a21106df79baba3a511b416ad349370e2ea95a3c182861",
+  "selected_c": 3.0,
+  "test": {
+    "rows": 20,
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "negative_recall": 1.0,
+    "log_loss": 0.07527898453317465,
+    "coverage_at_0_7": 1.0,
+    "accepted_accuracy": 1.0
+  }
+}
