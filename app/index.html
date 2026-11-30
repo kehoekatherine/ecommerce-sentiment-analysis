@@ -5,10 +5,10 @@
 <div class="grid">
 <section><h2>Analyse a review</h2><form id="single"><label for="review" id="review-label">Review</label><textarea id="review" required maxlength="10000" rows="5">Excellent product and great price, but it arrived two weeks late.</textarea><button disabled>Analyse review</button></form><div id="result" aria-live="polite"></div></section>
 <section><h2>Review dashboard</h2><form id="batch"><label for="csv">CSV with a text column</label><input id="csv" type="file" accept=".csv,text/csv" required><button disabled>Analyse CSV</button></form><p>Up to 2,000 reviews. Files stay in your browser.</p><div id="dashboard" aria-live="polite"></div></section>
-</div><footer id="model-note">Overall sentiment uses the multilingual Colab classifier once deployed. Aspect labels use English keyword rules.</footer>
+</div><footer id="model-note">Overall sentiment uses the multilingual Colab classifier. Aspect labels use English keyword rules.</footer>
 <section aria-labelledby="research-title">
 <h2 id="research-title">Research and evaluation</h2>
-<p>The original Colab trained XLM-RoBERTa on 6,703 reviews across six languages. It achieved <strong>92.14% accuracy</strong> on 1,437 held-out reviews, compared with <strong>75.78%</strong> for the baseline. These results are from the original research run.</p>
+<p>The original Colab trained XLM-RoBERTa on 6,703 reviews across six languages. It achieved <strong>92.14% accuracy</strong> on 1,437 held-out reviews, compared with <strong>75.78%</strong> for the baseline. The deployed ONNX export achieved <strong>91.09% accuracy</strong> on the reconstructed holdout.</p>
 <p><a href="https://colab.research.google.com/github/kehoekatherine/ecommerce-sentiment-analysis/blob/main/notebooks/multilingual-colab.ipynb">Open multilingual training and export notebook</a></p>
 <p><a href="https://github.com/kehoekatherine/ecommerce-sentiment-analysis/blob/main/docs/research.md">Methodology and references</a></p>
 </section>

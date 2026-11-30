@@ -13,17 +13,23 @@ export function interpretScores(scores) {
 }
 
 export async function loadClassifier(manifest, reportProgress) {
-  if (manifest.format !== 'colab-xlmr-onnx-v1' || !manifest.version ||
-      !/^[\w.-]+\/[\w.-]+$/.test(manifest.repository) ||
-      !/^[0-9a-f]{40}$/.test(manifest.revision)) {
+  const hostedOnPages = manifest.format === 'colab-xlmr-pages-v1';
+  const model = hostedOnPages ? manifest.asset : manifest.repository;
+  const validSource = hostedOnPages
+    ? /^[a-zA-Z0-9][a-zA-Z0-9_-]*$/.test(model ?? '') && /^[a-f0-9]{64}$/.test(manifest.sha256 ?? '') && /^[0-9a-f]{40}$/.test(manifest.revision ?? '')
+    : manifest.format === 'colab-xlmr-onnx-v1' &&
+      /^[\w.-]+\/[\w.-]+$/.test(model ?? '') && /^[0-9a-f]{40}$/.test(manifest.revision ?? '');
+  if (!manifest.version || !validSource) {
     throw Error('Invalid multilingual model configuration.');
   }
 
   reportProgress('Downloading the multilingual model. The first load may take several minutes.');
   const { pipeline, env } = await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.6');
-  env.allowLocalModels = false;
-  const classify = await pipeline('text-classification', manifest.repository, {
-    revision: manifest.revision,
+  env.allowLocalModels = hostedOnPages;
+  env.allowRemoteModels = !hostedOnPages;
+  env.localModelPath = new URL('./models/', import.meta.url).href;
+  const classify = await pipeline('text-classification', model, {
+    ...(hostedOnPages ? {} : { revision: manifest.revision }),
     dtype: 'q8',
     device: 'wasm',
   });

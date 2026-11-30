@@ -1,1 +1,7 @@
-{"format":"pending-colab-checkpoint"}
+{
+  "format": "colab-xlmr-pages-v1",
+  "version": "XLM-R v1",
+  "asset": "sentimentiq-xlmr-v1",
+  "sha256": "d7a936baf666fda44398037c59aa0063182ec6cb11ad334ca241133bcadb4c8e",
+  "revision": "3c0e5b7382ef25d5b31f473bc3ebdbb7bc81c10d"
+}

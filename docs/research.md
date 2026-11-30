@@ -2,16 +2,17 @@
 
 The [original Colab](https://colab.research.google.com/drive/1Q9W_kmUsiglc0ZrNsxUhGaNdMtlVKkhS) adapts the TensorFlow IMDb tutorial to e-commerce. Product quality and fulfilment can receive opposite opinions within the same review. Aspect-based analysis preserves that distinction (Hu and Liu, 2004; Liu, 2015).
 
-| Original saved output | Test rows | Accuracy | Log loss |
+| Evaluation | Test rows | Accuracy | Log loss |
 |---|---:|---:|---:|
 | TensorFlow baseline | 1,437 | 75.78% | 0.4410 |
 | XLM-R transformer | 1,437 | 92.14% | 0.2732 |
+| Deployed XLM-R ONNX export | 1,437 | 91.09% | 0.2842 |
 
-Values are transcribed from the original saved output and have not been independently reproduced. The run used a random split and star-derived labels on a multilingual retail corpus. The original confidence-queue cell saved a NameError. The 95% figure is a target. An 85.3% to 95% improvement would be a 66.0% relative error reduction if established on comparable held-out data.
+The first two rows are original saved results. The export was evaluated independently using the original sampling and splitting code, seed 42 and the same mirror. The reconstructed split matched the original split sizes and test class counts. See [aggregate and per-language export metrics](onnx-metrics.json). The run used a random split and star-derived labels on a multilingual retail corpus. The original confidence-queue cell saved a NameError. The 95% figure is a target. An 85.3% to 95% improvement would be a 66.0% relative error reduction if established on comparable held-out data.
 
 ## Data terms
 
-The [upstream dataset card](https://huggingface.co/datasets/defunct-datasets/amazon_reviews_multi) marks the Multilingual Amazon Reviews Corpus defunct by provider decision and links to Amazon’s academic-research terms, which restrict republication and commercial use. The linked AWS licence file returned HTTP 404 when checked. The dataset card reproduces the restrictions. The original notebook used a mirror. This repository distributes no corpus records or models trained on the mirror. The source notebook copy clears saved outputs, including sample excerpts, and the original is linked above. The automated checks and baseline notebook use original synthetic template sentences in this repository, provided under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Bring your own authorised data and confirm whether your dataset permits public weight distribution before publishing a derived model.
+The [upstream dataset card](https://huggingface.co/datasets/defunct-datasets/amazon_reviews_multi) marks the Multilingual Amazon Reviews Corpus defunct by provider decision and links to Amazon’s academic-research terms, which restrict republication and commercial use. The linked AWS licence file returned HTTP 404 when checked. The dataset card reproduces the restrictions. The original notebook used a mirror. This repository distributes no corpus records. The maintainer confirmed permission to redistribute the trained model weights for the SentimentIQ release. The source notebook copy clears saved outputs, including sample excerpts, and the original is linked above. The automated checks and baseline notebook use original synthetic template sentences in this repository, provided under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Bring your own authorised data and confirm whether your dataset permits public weight distribution before publishing a derived model.
 
 ## Validation and monitoring
 
