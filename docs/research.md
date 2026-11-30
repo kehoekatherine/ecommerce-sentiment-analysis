@@ -5,12 +5,12 @@ The [original Colab](https://colab.research.google.com/drive/1Q9W_kmUsiglc0ZrNsx
 | Evaluation | Test rows | Accuracy | Log loss |
 |---|---:|---:|---:|
 | TensorFlow baseline | 1,437 | 75.78% | 0.4410 |
-| XLM-R transformer | 1,437 | 92.14% | 0.2732 |
+| XLM-R transformer | 1,437 | 91.79% | 0.2811 |
 | Deployed XLM-R ONNX export | 1,437 | 91.09% | 0.2842 |
 
-The first two rows are original saved results. The export was evaluated independently using the original sampling and splitting code, seed 42 and the same mirror. The reconstructed split matched the original split sizes and test class counts. See [aggregate and per-language export metrics](onnx-metrics.json). The run used a random split and star-derived labels on a multilingual retail corpus. The original confidence-queue cell saved a NameError. The 95% figure is a target. An 85.3% to 95% improvement would be a 66.0% relative error reduction if established on comparable held-out data.
+The first two rows are from the latest saved Colab run. An earlier saved XLM-R run reported 92.14% accuracy. The export was evaluated independently using the original sampling and splitting code, seed 42 and the same mirror. The reconstructed split matched the original split sizes and test class counts. See [aggregate and per-language export metrics](onnx-metrics.json). The run used a random split and star-derived labels on a multilingual retail corpus. The original confidence-queue cell saved a NameError. The 95% figure is a target. An 85.3% to 95% improvement would be a 66.0% relative error reduction if established on comparable held-out data.
 
-The browser export scored 1.05 percentage points below the original XLM-R run and 15.31 points above the baseline. Export accuracy varied by language, from 84.45% for Chinese to 94.27% for Spanish on this holdout.
+The browser export scored 0.70 percentage points below the latest saved XLM-R run and 15.31 points above the baseline. Export accuracy varied by language, from 84.45% for Chinese to 94.27% for Spanish on this holdout.
 
 ## Data terms
 

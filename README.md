@@ -14,7 +14,7 @@ An [Oxford AI portfolio project](https://github.com/kehoekatherine/oxford-ai-por
 | Academic references | Research capability | [Methodology, dataset attribution and references](docs/research.md) |
 | Solution architecture | Technical expertise | [Colab training, browser inference and release workflow](docs/architecture.md) |
 | Working source code | Development capability | [Application source](app) and [training notebooks](notebooks) |
-| Model evaluation | AI and data science expertise | The deployed ONNX export achieved 91.09% accuracy on the reconstructed 1,437-review holdout. The original Colab reported 92.14% transformer accuracy and 75.78% baseline accuracy. |
+| Model evaluation | AI and data science expertise | The deployed ONNX export achieved 91.09% accuracy on the reconstructed 1,437-review holdout. The latest saved Colab run reported 91.79% transformer accuracy and 75.78% baseline accuracy. |
 | Live application | Product execution | [SentimentIQ](https://kehoekatherine.github.io/ecommerce-sentiment-analysis/) supports single-review and CSV predictions in the browser. |
 | Responsible AI considerations | Governance and leadership | [Model card](docs/model-card.md) covers abstention, data permissions and validation by language. |
 | Business KPIs | Outcome-oriented product management | Proposed measures include triage time, negative-review recall, escalation volume and returns. Business impact remains unmeasured. |
