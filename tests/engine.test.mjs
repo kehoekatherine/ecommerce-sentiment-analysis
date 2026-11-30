@@ -21,3 +21,15 @@ test('accepts quoted and multiline CSV and rejects malformed rows', () => {
   assert.throws(() => parseCsv('text\n"bad'), /Unclosed/);
   assert.throws(() => parseCsv('text\na,b'), /Check row/);
 });
+
+test('maps binary multilingual scores and abstains on close decisions', async () => {
+  const {interpretScores, loadClassifier} = await import('../app/classifier.mjs');
+  const result = interpretScores([{label:'positive', score:0.42}, {label:'negative', score:0.58}]);
+  assert.deepEqual(result, {sentiment:'Needs review', confidence:0.58});
+  assert.equal(interpretScores([{label:'negative', score:0.73}, {label:'positive', score:0.27}]).sentiment, 'Negative');
+  assert.throws(() => interpretScores([{label:'LABEL_0', score:0.8}]), /Expected binary/);
+  await assert.rejects(loadClassifier({format:'colab-xlmr-onnx-v1', version:'v1',
+    repository:'owner/model', revision:'main'}), /Invalid multilingual/);
+  const local = await loadClassifier(model);
+  assert.equal((await local.predict(['unknown']))[0].sentiment, 'Needs review');
+});

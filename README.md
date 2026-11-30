@@ -23,3 +23,7 @@ Use a CSV with `text` and `label` (positive/negative) or `text` and `stars` (1â€
 ## Checks
 
 Run `python -m unittest discover -s tests` and `node --test tests/engine.test.mjs`. The Pages workflow publishes the app after checks pass and the repositoryâ€™s Pages source is set to GitHub Actions.
+
+## Original multilingual model
+
+The [multilingual Colab notebook](notebooks/multilingual-colab.ipynb) can train the original XLM-RoBERTa architecture with authorised review data or export an existing original checkpoint. [Deployment steps](docs/multilingual-deployment.md) cover verification and activation. The live app still serves the synthetic English preview until the original model is configured.

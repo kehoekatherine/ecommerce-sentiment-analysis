@@ -7,3 +7,5 @@
 5. Optionally mirror a cleared artifact and its model card to Hugging Face Hub using an authenticated maintainer account. The static app remains usable independently of Hub. See [publication instructions](hugging-face.md).
 
 The public app has no training endpoint. Operator authorisation comes from access to the training data and control of the deployment branch. Hosted public inference needs no GPU or server.
+
+The browser also supports a version-pinned ONNX export of the original multilingual document classifier. The [deployment guide](multilingual-deployment.md) describes the alternate manifest and validation process.

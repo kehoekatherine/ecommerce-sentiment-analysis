@@ -1,4 +1,5 @@
-import { aspectScores, parseCsv, score } from './engine.mjs';
+import { aspectScores, parseCsv } from './engine.mjs';
+import { loadClassifier } from './classifier.mjs';
 
 const byId = id => document.getElementById(id);
 function paragraph(parent, text) {
@@ -28,21 +29,34 @@ function table(parent, headers, rows) {
 try {
   const response = await fetch('./model.json');
   if (!response.ok) throw Error('Model unavailable.');
-  const model = await response.json();
-  if (model.format !== 'binary-bow-logistic-v1') throw Error('Unsupported model format.');
-  byId('status').textContent = 'Model ' + model.version;
+  const model = await loadClassifier(await response.json(), message => {
+    byId('status').textContent = message;
+  });
+  byId('status').textContent = model.description;
+  if (model.multilingual) {
+    byId('review-label').textContent = 'Review';
+    byId('model-note').textContent = 'Overall sentiment supports six research languages. Aspect labels use English keyword rules.';
+  }
   for (const button of document.querySelectorAll('button')) button.disabled = false;
-  byId('single').addEventListener('submit', event => {
+  byId('single').addEventListener('submit', async event => {
     event.preventDefault();
+    const button = event.submitter;
     const review = byId('review').value.trim();
     const output = byId('result');
     output.replaceChildren();
     if (!review) return paragraph(output, 'Enter a review.');
-    const result = score(review, model);
-    paragraph(output, `${result.sentiment} · Model score ${Math.round(result.confidence * 100)}%`);
-    const aspects = aspectScores(review);
-    if (!aspects.length) paragraph(output, 'No tracked aspects detected.');
-    table(output, ['Aspect', 'Sentiment'], aspects.map(a => [a.aspect, a.sentiment]));
+    button.disabled = true;
+    try {
+      const [result] = await model.predict([review]);
+      paragraph(output, result.sentiment);
+      const aspects = aspectScores(review);
+      if (!aspects.length) paragraph(output, 'No English aspect keywords detected.');
+      table(output, ['English keyword aspect', 'Sentiment'], aspects.map(a => [a.aspect, a.sentiment]));
+    } catch (error) {
+      paragraph(output, error.message);
+    } finally {
+      button.disabled = false;
+    }
   });
   byId('batch').addEventListener('submit', async event => {
     event.preventDefault();
@@ -54,10 +68,13 @@ try {
       const file = byId('csv').files[0];
       if (!file || file.size > 4 * 1024 * 1024) throw Error('Choose a CSV under 4 MiB.');
       const reviews = parseCsv(await file.text());
+      paragraph(output, 'Analysing reviews…');
+      const predictions = await model.predict(reviews);
+      output.replaceChildren();
       const totals = { Positive: 0, Negative: 0, 'Needs review': 0 };
       const aspects = new Map();
-      for (const review of reviews) {
-        totals[score(review, model).sentiment]++;
+      for (const [index, review] of reviews.entries()) {
+        totals[predictions[index].sentiment]++;
         for (const item of aspectScores(review)) {
           const counts = aspects.get(item.aspect) || { Positive: 0, Negative: 0, Mixed: 0, Unclear: 0 };
           counts[item.sentiment]++;
@@ -69,6 +86,7 @@ try {
       table(output, ['Aspect', 'Positive', 'Negative', 'Mixed', 'Unclear'],
         [...aspects].map(([aspect, counts]) => [aspect, ...Object.values(counts)]));
     } catch (error) {
+      output.replaceChildren();
       paragraph(output, error.message);
     } finally {
       button.disabled = false;
