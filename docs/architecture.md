@@ -1,11 +1,8 @@
 # Architecture
 
-1. The authorised maintainer runs the CLI or Colab with a permitted CSV. Explicit human labels take precedence over ratings. Training compares candidates on validation data before test evaluation.
-2. Each run saves a versioned JSON model and metrics with the input SHA-256. Full mode also saves the best Keras validation checkpoint. TensorFlow chooses the available accelerator automatically. Its training pipeline caches and prefetches batches.
-3. The app serves static HTML and JavaScript. It loads only the promoted JSON coefficients. Single-review and batch inference are local, and the dashboard aggregates overall sentiment, abstentions and rule-based aspect counts.
-4. Before promotion, compare the candidate with the deployed model on a representative audited holdout, check the vocabulary for sensitive terms and document the evaluation and licence. Update app/model.json, the model card and the metrics in a reviewed change. Roll back by reverting the promotion.
-5. Optionally mirror a cleared artifact and its model card to Hugging Face Hub using an authenticated maintainer account. The static app remains usable independently of Hub. See [publication instructions](hugging-face.md).
+1. The [original Google Colab notebook](https://colab.research.google.com/drive/1Q9W_kmUsiglc0ZrNsxUhGaNdMtlVKkhS) trains XLM-RoBERTa. The [export workflow](multilingual-deployment.md) converts its saved checkpoint to a quantised ONNX classifier.
+2. The maintainer evaluates the exported model, reviews data permissions and publishes the versioned artifact. A reviewed commit pins the artifact revision in `app/model.json`. Reverting a promotion restores the previous deployment manifest.
+3. GitHub Pages serves the app and manifest. SentimentIQ loads the pinned weights and runs single-review and batch inference in the browser. While the checkpoint is pending, the app shows the model source and keeps prediction controls disabled.
+4. The dashboard aggregates positive, negative and human-review counts. English keyword rules produce separate aspect summaries. CSV contents remain in the browser.
 
-The public app has no training endpoint. Operator authorisation comes from access to the training data and control of the deployment branch. Hosted public inference needs no GPU or server.
-
-The browser also supports a version-pinned ONNX export of the original multilingual document classifier. The [deployment guide](multilingual-deployment.md) describes the alternate manifest and validation process.
+The optimised baseline notebook and CLI are available for local training experiments. Automated checks use synthetic fixtures.

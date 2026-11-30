@@ -1,11 +1,11 @@
 # SentimentIQ model card
 
-**Artifact** — synthetic-v1, binary bag-of-words logistic regression with balanced class weights and L2 regularisation. The browser loads a JSON coefficient table and applies the same lowercase ASCII tokenisation and binary feature encoding as training.
+**Model source** — The [original Google Colab notebook](https://colab.research.google.com/drive/1Q9W_kmUsiglc0ZrNsxUhGaNdMtlVKkhS) fine-tunes XLM-RoBERTa for positive and negative retail sentiment in English, German, Spanish, French, Japanese and Chinese.
 
-**Intended use** — demonstrate English review triage for coursework and portfolio visitors. The training corpus has 96 templated synthetic examples. The nominal holdout includes phrases that recur in training templates, so its [measured metrics](synthetic-metrics.json) describe the smoke test only and cannot estimate retail accuracy.
+**Release status** — Training output must be exported, evaluated and pinned before the app enables predictions. See the [deployment guide](multilingual-deployment.md).
 
-**Decision behaviour** — Reviews with no vocabulary overlap or a maximum class score below 0.70 go to manual review. The score is uncalibrated. Keyword aspect labels are created independently from overall sentiment and have no measured accuracy. Negation, sarcasm, localisation and context can all change the intended meaning.
+**Historical evaluation** — The original notebook recorded 92.14% accuracy on 1,437 test reviews with star-derived labels. Exported-model performance and production outcomes remain unmeasured. See [research and methodology](research.md).
 
-**Privacy and deployment** — CSV data is parsed in the browser. Do not publish real training artifacts until you review the data terms and whether the vocabulary exposes identifying or proprietary terms. Keep training in an environment you control. Promote a new version through a reviewed repository change and keep older artifacts available for rollback.
+**Intended use** — Triage customer feedback, including CSV batches. Reviews with a class score below 0.70 route to human review. Scores are uncalibrated. English keyword rules provide a separate aspect summary whose quality remains unvalidated.
 
-**Original multilingual research model** — XLM-RoBERTa is a separate model. Its original weights have yet to be recovered and activated. See [the deployment guide](multilingual-deployment.md) for checkpoint recovery, training, export and evaluation. The historical experiment figures are recorded in [the research notes](research.md).
+**Responsible use** — Check performance per language and on current audited labels. Review sarcasm, mixed opinions and ambiguous input manually. Confirm data and weight distribution rights before release. Browser inference processes submitted reviews locally.

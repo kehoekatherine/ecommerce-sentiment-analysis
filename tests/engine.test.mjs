@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {aspectScores, parseCsv, score} from '../app/engine.mjs';
 
-const model = JSON.parse(readFileSync(new URL('../app/model.json', import.meta.url)));
+const model = JSON.parse(readFileSync(new URL('./synthetic-model.json', import.meta.url)));
 test('model recognises sentiment and abstains on unseen tokens', () => {
   assert.equal(score('excellent quality and fast delivery', model).sentiment, 'Positive');
   assert.equal(score('poor quality and arrived broken', model).sentiment, 'Negative');
@@ -30,6 +30,5 @@ test('maps binary multilingual scores and abstains on close decisions', async ()
   assert.throws(() => interpretScores([{label:'LABEL_0', score:0.8}]), /Expected binary/);
   await assert.rejects(loadClassifier({format:'colab-xlmr-onnx-v1', version:'v1',
     repository:'owner/model', revision:'main'}), /Invalid multilingual/);
-  const local = await loadClassifier(model);
-  assert.equal((await local.predict(['unknown']))[0].sentiment, 'Needs review');
+  await assert.rejects(loadClassifier(model), /Invalid multilingual/);
 });

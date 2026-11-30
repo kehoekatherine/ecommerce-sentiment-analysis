@@ -1,5 +1,3 @@
-import { score } from './engine.mjs';
-
 export function interpretScores(scores) {
   const positive = scores.find(value => value.label === 'positive')?.score;
   const negative = scores.find(value => value.label === 'negative')?.score;
@@ -15,13 +13,6 @@ export function interpretScores(scores) {
 }
 
 export async function loadClassifier(manifest, reportProgress) {
-  if (manifest.format === 'binary-bow-logistic-v1') {
-    return {
-      description: 'English preview · Synthetic model ' + manifest.version,
-      multilingual: false,
-      predict: async reviews => reviews.map(review => score(review, manifest)),
-    };
-  }
   if (manifest.format !== 'colab-xlmr-onnx-v1' || !manifest.version ||
       !/^[\w.-]+\/[\w.-]+$/.test(manifest.repository) ||
       !/^[0-9a-f]{40}$/.test(manifest.revision)) {
@@ -40,7 +31,6 @@ export async function loadClassifier(manifest, reportProgress) {
 
   return {
     description: 'Multilingual Colab model · ' + manifest.version,
-    multilingual: true,
     async predict(reviews) {
       const predictions = [];
       for (let i = 0; i < reviews.length; i += 8) {
